@@ -1,0 +1,761 @@
+html, body, #root {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+.songlookup-container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3rem;
+    padding: 2rem;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.songlookup-form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    width: 100%;
+    max-width: 400px;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.form-row label {
+    min-width: 120px;
+    color: #483d8b;
+    font-size: 1rem;
+}
+
+.form-row input {
+    flex: 1;
+    padding: 8px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.form-row.full-width {
+    justify-content: center;
+}
+
+.songlookup-form-grid button {
+    background-color: #483d8b;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    /*padding: 10px 20px;*/
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    padding: 8px 20px;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.songlookup-form-grid button:hover {
+    background-color: #372b6a;
+}
+
+.song-results {
+    background-color: #e9f2f7;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-height: 300px;
+}
+
+.song-item.with-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 0.9rem;
+}
+
+.checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #483d8b;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.checkbox.checked {
+    background-color: #dce5f5;
+}
+
+.checkmark {
+    color: #483d8b;
+    font-size: 1rem;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.button-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.button-row2 {
+    display: flex;
+    margin-top: 0.5rem;
+}
+
+.artist-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    padding: 8px;
+    border-radius: 4px;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.artist-option:hover {
+    background-color: #dce5f5;
+}
+
+.artist-image {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 320px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.modal-btn {
+    margin-top: 1rem;
+    background-color: #483d8b;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+    box-sizing: border-box;
+    height: 40px;
+}
+
+.modal-btn:hover {
+    background-color: #372b6a;
+}
+
+.popup-message {
+    color: #333;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.popup-message p {
+    margin: 5px 0;
+}
+
+.wordcloud-section {
+    flex: 1;
+    max-width: 800px;
+    height: 50vh;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lookup-section {
+    flex: 1;
+    max-width: 450px;
+    min-width: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background-color: #bbd2e1;
+    border: 2px solid #bbd2e1;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    margin-top: 2.5rem;
+}
+
+
+.wordcloud-section canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.songlookup-form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    width: 100%;
+    max-width: 400px;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.form-row label {
+    min-width: 120px;
+    color: #483d8b;
+    font-size: 1rem;
+}
+
+.form-row input {
+    flex: 1;
+    padding: 8px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.form-row.full-width {
+    justify-content: center;
+}
+
+.songlookup-form-grid button {
+    background-color: #483d8b;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.songlookup-form-grid button:hover {
+    background-color: #372b6a;
+}
+
+.song-results {
+    background-color: #e9f2f7;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+
+    width: 100%;
+    max-width: 400px;
+
+    height: 250px;
+    overflow-y: auto;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.song-item.with-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 0.9rem;
+}
+
+.checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #483d8b;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.checkbox.checked {
+    background-color: #dce5f5;
+}
+
+.checkmark {
+    color: #483d8b;
+    font-size: 1rem;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.button-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.artist-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    padding: 8px;
+    border-radius: 4px;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.artist-option:hover {
+    background-color: #dce5f5;
+}
+
+.artist-image {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 320px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.modal-btn {
+    margin-top: 1rem;
+    background-color: #483d8b;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.modal-btn:hover {
+    background-color: #372b6a;
+}
+
+.popup-message {
+    color: #333;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.popup-message p {
+    margin: 5px 0;
+}
+
+.wordcloud-section canvas {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+}
+.centered-flex {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+    padding: 2rem;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+}
+
+.wordcloud-controls {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.wordcloud-controls button {
+    background-color: #57517b;
+    color: white;
+    padding: 8px 14px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.wordcloud-controls button:hover {
+    background-color: #3f3b5b;
+}
+
+.wordcloud-display {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.table-view {
+    max-width: 500px;
+    min-width: 500px;
+    margin: 0 auto;
+    background: #e8f2f7;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.table-view ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.table-view li {
+    font-size: 16px;
+    padding: 6px 0;
+    border-bottom: 1px solid #ddd;
+    color: #57517b;
+}
+
+
+.table-view ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.table-view li {
+    padding: 6px 0;
+    font-size: 16px;
+    border-bottom: 1px solid #ddd;
+}
+
+.word-details {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.song-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.add-favorite-btn {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    margin-left: 1rem;
+}
+
+.song-item:hover .add-favorite-btn {
+    opacity: 1;
+}
+
+.add-favorite-btn {
+    background-color: #01497C;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+.add-favorite-btn:hover {
+    background-color: #012A4A;
+}
+
+.song-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: 0.5rem;
+    position: relative;
+}
+
+.song-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.add-favorite-btn {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    margin-left: 1rem;
+    background-color: #57517b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.song-item.with-checkbox:hover .add-favorite-btn {
+    opacity: 1;
+}
+.word-details {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 6px;
+    color: #57517b
+}
+
+.word-details h4 {
+    margin-bottom: 20px;
+}
+
+.word-occurrence-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.word-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: none;
+}
+
+.word-detail-row .add-favorite-btn {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.word-detail-row:hover .add-favorite-btn {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.main-flex {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4rem;
+    padding: 2rem;
+}
+
+.left-panel {
+    flex: 1;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #57527b;
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+}
+
+
+.navbar {
+    margin: 0 !important;
+    padding: 0.75rem 2rem;
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #a2cffa !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-left a,
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    margin: 0 1rem;
+    transition: color 0.2s;
+}
+
+.nav-left a:hover,
+.nav-right a:hover {
+    color: #A9D6E5;
+}
+
+.nav-left {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+.modal-backdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    background-color: #dbdfe6;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 320px;
+    max-width: 90vw;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    border-color: #948eb8;
+}
+
+.modal-btn {
+    margin-top: 1rem;
+    background-color: #483d8b;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.modal-btn:hover {
+    background-color: #372b6a;
+}
+
+.modal pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+:focus {
+    outline: 2px solid #007acc;
+    outline-offset: 2px;
+}
+
+button:focus,
+.modal-btn:focus {
+    outline: 3px solid #007acc;
+    outline-offset: 2px;
+}
+
+.nav-link:focus {
+    outline: 2px solid #007acc;
+    outline-offset: 2px;
+}
+
+.toggle-view-btn:focus {
+    outline: 2px solid #007acc;
+    outline-offset: 2px;
+}
+
+.word-detail-row .add-favorite-btn {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.word-detail-row:hover .add-favorite-btn {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.word-detail-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+/* hide the favorite button by default */
+.add-favorite-btn {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+/* show it on hover OR when keyboard focus lands anywhere inside */
+.word-detail-row:hover .add-favorite-btn,
+.word-detail-row:focus-within .add-favorite-btn {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* optional: give it a smooth little slide-in */
+.add-favorite-btn {
+    transform: translateX(0.25em);
+}
+.word-detail-row:hover .add-favorite-btn,
+.word-detail-row:focus-within .add-favorite-btn {
+    transform: translateX(0);
+}
+
+a:focus {
+    outline: 2px solid #007BFF;
+}

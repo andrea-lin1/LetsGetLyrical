@@ -1,0 +1,223 @@
+.signup-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    position: relative;
+}
+
+.signup-header {
+    background-color: #a4c4f4;
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.signup-header h1 {
+    margin: 0;
+    color: #483d8b;
+    font-size: 3rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.signup-form-container {
+    background-color: #cfd8e6;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 350px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.signup-form-container h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: #333;
+    font-size: 1.75rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.submit-btn {
+    background-color: #483d8b;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100px;
+    margin: 0.5rem 0;
+}
+
+.submit-btn:hover {
+    background-color: #372b6a;
+}
+
+.error-message {
+    color: #d9534f;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.login-link {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.login-link a {
+    color: #483d8b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.popup-content {
+    background-color: #e6f0fa;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    width: 300px;
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left: 5px solid #4c8bf5;
+    pointer-events: auto;
+}
+
+.popup-message {
+    color: #333;
+    font-size: 1rem;
+    text-align: left;
+}
+
+.popup-message p {
+    margin: 5px 0;
+}
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 320px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.modal-btn {
+    margin: 10px;
+    background-color: #483d8b;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.modal-btn:hover {
+    background-color: #372b6a;
+}
+
+.modal-btn.cancel {
+    background-color: #aaa;
+}
+
+.modal-btn.cancel:hover {
+    background-color: #888;
+}
+
+.confirm-buttons {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.button-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.submit-btn.cancel {
+    background-color: #aaa;
+}
+
+.submit-btn.cancel:hover {
+    background-color: #888;
+}
+
+/* signup.css */
+
+/* Base button styling */
+.submit-btn.cancel {
+    background-color: #483d8b;
+}
+
+.submit-btn.cancel:hover {
+    background-color: #372b6a;
+}
+
+/* Focus ring for keyboard users */
+.submit-btn:focus-visible,
+.submit-btn.cancel:focus-visible,
+.modal-btn:focus-visible {
+    outline: 3px solid #4D90FE;
+    outline-offset: 2px;
+}
+
+/* If you want the Link styled similarly */
+.login-link__anchor:focus-visible {
+    outline: 3px solid #4D90FE;
+    outline-offset: 2px;
+}

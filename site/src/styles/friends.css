@@ -1,0 +1,334 @@
+html, body, #root {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.left-panel {
+    flex: 1;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.navbar {
+    margin: 0 !important;
+    padding: 0.75rem 2rem;
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #a2cffa !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-left a,
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    margin: 0 1rem;
+    transition: color 0.2s;
+}
+
+.nav-left a:hover,
+.nav-right a:hover {
+    color: #A9D6E5;
+}
+
+.nav-left {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #57527b;
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+}
+
+.main-flex {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4rem;
+    padding: 2rem;
+}
+
+.friends-form-container {
+    background-color: #bbd2e1;
+    border: 2px solid #bbd2e1;
+    border-radius: 10px;
+    padding: 2rem;
+    width: 500px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.submit-btn {
+    background-color: #483d8b;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100px;
+    margin: 0.5rem auto;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.table-view {
+    max-width: 500px;
+    min-width: 500px;
+    margin: 0 auto;
+    background: #e8f2f7;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+
+.popup-content h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.popup-content p {
+    margin: 5px 0;
+}
+
+.right-panel {
+    flex: 1;
+    max-width: 450px;
+    min-width: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background-color: #bbd2e1;
+    border: 2px solid #bbd2e1;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    margin-top: 2.5rem;
+    box-sizing: border-box;
+    color: #483d8b;
+}
+
+.right-panel h2,
+.right-panel h4,
+.right-panel p {
+    color: inherit;
+}
+
+.compare-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.compare-form input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+.compare-form button {
+    padding: 8px 16px;
+    font-size: 1rem;
+    background-color: #483d8b;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.compare-form button:hover {
+    background-color: #372b6a;
+}
+
+.compare-btn {
+    margin-top: 1rem;
+    width: 100%;
+    height: 40px;
+    background-color: #483d8b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.left-panel .table-view {
+    background: none;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+}
+
+.left-panel .table-view h3 {
+    margin-bottom: 0.5rem;
+}
+.left-panel .table-view ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.left-panel .table-view li {
+    padding: 0.25rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.left-panel .table-view {
+    color: #483d8b;
+}
+
+.left-panel .table-view ul li {
+    color: #483d8b;
+}
+
+.friends-form-container {
+    color: #483d8b;
+    background-color: #bbd2e1;
+}
+
+.friends-form-container label {
+    color: inherit;
+}
+
+.right-panel .favorites-list,
+.right-panel .favorites-list h4,
+.right-panel .favorites-list ul li {
+    color: #483d8b;
+}
+
+.right-panel .favorites-list ul li span:last-child {
+    color: #483d8b;
+}
+
+.reverse-btn {
+    width: 100%;
+    height: 40px;
+    background-color: #483d8b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 1rem;
+}
+
+.compare-btn:hover,
+.reverse-btn:hover {
+    background-color: #372b6a;
+}
+
+.popup {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-content {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 320px;
+    max-width: 90vw;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.popup-content h3,
+.popup-content p {
+    color: #483d8b;
+    margin: 0.5rem 0;
+}
+
+.popup-content button {
+    margin-top: 1rem;
+    background-color: #483d8b;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+    height: 40px;
+    box-sizing: border-box;
+}
+
+.popup-content button:hover {
+    background-color: #372b6a;
+}
+
+.popup-content {
+    border: none !important;
+    outline: none !important;
+}
+
+button:focus,
+.modal-btn:focus {
+    outline: 3px solid #ffbf47;
+    outline-offset: 2px;
+}

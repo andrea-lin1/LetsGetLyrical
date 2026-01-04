@@ -1,0 +1,232 @@
+.favorites-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    margin-top: 1rem;
+}
+
+.favorites-title {
+    text-align: left;
+    color: #57517b;
+    margin-bottom: 0.5rem;
+    font-family: 'Georgia', serif;
+}
+
+.favorites-container h2 {
+    text-align: left;
+    color: #57517b;
+    margin-top: 0;
+}
+
+.favorites-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.privacy-toggle,
+.delete-all-btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.privacy-toggle {
+    background-color: #57517b;
+    color: white;
+}
+
+.delete-all-btn {
+    background-color: #57517b;
+    color: white;
+}
+
+.favorites-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.song-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background-color: #f5f5f5;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.song-item:hover {
+    background-color: #eaeaea;
+}
+
+.song-title {
+    cursor: pointer;
+    flex-grow: 1;
+}
+
+.song-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.up-btn,
+.down-btn,
+.delete-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.up-btn,
+.down-btn {
+    background-color: #f0f0f0;
+}
+
+.up-btn:hover,
+.down-btn:hover {
+    background-color: #ddd;
+}
+
+.delete-btn {
+    background-color: #57517b;
+    color: white;
+    font-weight: bold;
+}
+
+.delete-btn:hover {
+    background-color: #57517b;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.confirmation-modal,
+.song-details-modal {
+    background-color: white;
+    padding: 24px;
+    border-radius: 8px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.modal-buttons button {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.modal-buttons button:first-child {
+    background-color: #57517b;
+    color: white;
+}
+
+.modal-buttons button:last-child {
+    background-color: #f0f0f0;
+}
+
+.song-details-modal {
+    text-align: left;
+}
+
+.song-details-modal h2 {
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+}
+
+.song-details-modal button {
+    margin-top: 16px;
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    background-color: #57517b;
+    color: white;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    margin: 0 !important;
+    padding: 0.75rem 2rem;
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #a2cffa !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-left a,
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    margin: 0 1rem;
+    transition: color 0.2s;
+}
+
+.nav-left a:hover,
+.nav-right a:hover {
+    color: #A9D6E5;
+}
+
+.nav-left {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.team-text {
+    position: absolute;
+    bottom: 8px;
+    right: 16px;
+    font-size: 18px;
+    color: #483d8b;
+}

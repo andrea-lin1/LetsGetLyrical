@@ -1,0 +1,160 @@
+/* General Page Layout */
+html, body, #root {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+    background-color: #f1f6fa; /* Match Lookup bg */
+}
+
+/* Navbar - reused */
+.navbar {
+    padding: 0.75rem 2rem;
+    background-color: #a2cffa;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-left a,
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    margin: 0 1rem;
+    transition: color 0.2s;
+}
+
+.nav-left a:hover,
+.nav-right a:hover {
+    color: #A9D6E5;
+}
+
+.nav-left {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+
+.soulmate-container {
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.soulmate-header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    color: #57527b; /* Same as Lookup page */
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+}
+
+
+.soulmate-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.submit-btn {
+    background-color: #46237a;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.submit-btn:hover {
+    background-color: #5941a9;
+}
+
+.error-message {
+    color: #c0392b;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.match-result {
+    background-color: #f4f8fb;
+    border-radius: 10px;
+    padding: 20px;
+    border: 2px solid #bbd2e1;
+    margin-top: 1rem;
+}
+
+.match-result p {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #333;
+}
+
+.favorites-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+.favorites-list li {
+    padding: 6px 0;
+    border-bottom: 1px solid #ddd;
+    color: #555;
+}
+
+.mutual {
+    color: #2ecc71;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.mutual-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    font-size: 3rem;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeOut 4s ease-in-out forwards;
+}
+
+.mutual-overlay.soulmate {
+    background: radial-gradient(circle, #ffc0cb, #ff69b4, #ff1493);
+}
+
+.mutual-overlay.enemy {
+    background: radial-gradient(circle, #2b0000, #4b0000, #8b0000);
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    90% { opacity: 1; }
+    100% {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
