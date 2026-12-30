@@ -1,38 +1,86 @@
-# 310 Project Repository Information
+# Let's Get Lyrical
 
-This is the repository for the 310 group project.  This basic skeleton provides two initial branches:  **documentation** is for the group's Scrum process documentation, and **main** is the primary branch for development work as described in the project manual. 
+A web app that shows the words that come up most in the songs you listen to, and compares your taste with other people's.
 
-## Brief Architecture Overview and Where Things Go
-### React (Frontend)
-All frontend code is to be located in `/site` or a subdirectory. `package.json` contains frontend build configuration and a list of packages your frontend needs to install in order to run. Place top-level pages in `/site/src/pages` and other components in `/site/src/components`.  You will need to download Node.js from https://nodejs.org/ if you want to run the frontend code independently. 
+Search for an artist, pick some songs, and get a word cloud built from their lyrics. Save favorites, rank them, and compare lists with friends.
 
-### SpringBoot (Backend)
-All backend code is located in `/src/main` or a subdirectory. Please do not remove `redirect()` from `SpringBootAPI.java`, as this is responsible for enabling your website files to be served. 
+## Features
 
-## Running Tests and Checking Coverage for Java & JavaScript
+- **Word clouds:** build one from an artist's top songs, hand-picked songs or your favorites. Switch to a table of word counts, or click a word to see which songs use it.
+- **Favorites:** save songs, rank them with up and down controls, and set your list to public or private.
+- **Friends:** add friends, combine your favorites with theirs, and see who favorited each song.
+- **Soulmate and enemy:** find the public user whose frequent lyric words overlap yours the most or the least.
+- **Accounts:** sign up and log in, with automatic logout after a minute of inactivity.
 
-All unit tests will run with `mvn test`  and the coverage output directory will be `target/site/jacoco` for your Java code and `site/coverage` for your JavaScript code.
+## Tech stack
 
-### Frontend
-To run just your frontend tests:
-- First, navigate in your terminal/command prompt to `/site`.
-- Run `npm run test` to run Jest tests
-  - This will ask you to select an option: `a` will run all tests, `f` will run failed tests, etc
-- Run `npm run test -- --coverage --watchAll=false` to run Jest coverage tests. Note the extra `--` is required.
+| Layer | Tools |
+|---|---|
+| Frontend | React 18, React Router, wordcloud |
+| Backend | Java 17, Spring Boot 3.2, Stanford CoreNLP (lemmatization) |
+| Database | SQLite |
+| External APIs | [Genius](https://docs.genius.com/) (artists and songs), [lyrics.ovh](https://lyrics.ovh/) (lyrics) |
+| Testing | Jest, React Testing Library, JUnit, Mockito, Cucumber, Selenium |
 
+## Running locally
 
-## Running Your App Locally During Development
+You need JDK 17 or newer, Maven and a [Genius API access token](https://genius.com/api-clients). Maven downloads Node and builds the frontend for you.
 
-To run the app in the development environment, first run `mvn compile` and then `mvn spring-boot:run` The app will now be available on `http://localhost:8080`
+1. Clone the repository.
 
-### Frontend only
-- Navigate to `/site` in terminal/command prompt
-- Run `npm start`. Note that this will auto rebuild/refresh when you make changes to the frontend.
+   ```sh
+   git clone https://github.com/andrea-lin1/LetsGetLyrical.git
+   cd LetsGetLyrical
+   ```
 
-### Backend only
-- Run the main method in `SpringBootAPI.java`
+2. Set two environment variables.
 
-## Running Acceptance Tests & Configuring a Subset of Features to Run
+   ```sh
+   export GENIUS_ACCESS_TOKEN="Bearer <your token>"
+   export ENCRYPTION_KEY="<exactly 16, 24 or 32 ASCII characters>"
+   ```
 
-To run the project's acceptance tests, use `mvn integration-test`.  Cucumber can be configured to run a subset of the features by modifying the `junit-platform.properties` file in the `src/test/resources` folder
+3. Build and start the app.
 
+   ```sh
+   mvn compile
+   mvn spring-boot:run
+   ```
+
+4. Open https://localhost:8080. The app uses a self-signed certificate for local development, so your browser will show a warning.
+
+## Tests
+
+```sh
+mvn test                # JUnit and Jest, with coverage
+mvn integration-test    # also runs the Cucumber acceptance tests
+```
+
+Coverage reports are written to `target/site/jacoco` (Java) and `site/coverage` (JavaScript).
+
+## Project layout
+
+```
+site/src/pages/       React pages
+site/src/hooks/       Inactivity logout
+src/main/java/.../    controllers, services and encryption utilities
+src/test/             JUnit tests and Cucumber step definitions
+```
+
+## Known limitations
+
+- The database is cleared every time the server starts.
+- Soulmate and enemy matching requests lyrics over HTTP while the server only accepts HTTPS, so word overlap is not computed correctly.
+- Passwords are hashed with unsalted SHA-256. A production version should use bcrypt or Argon2.
+
+## Background
+
+Built as a group project for CSCI 310 (Software Engineering) at USC.
+
+## My contributions
+
+- Authentication
+- Ranked favorites and privacy controls
+- Compatibility matching
+- Accessible React components
+- Tests with Jest, JUnit and Cucumber
